@@ -13,7 +13,11 @@
 
   // ---- demo state + binding ----
   const CHECK = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
-  const state = { strategyName: 'Balanced Core', strategyTier: 'Balanced', strategyTierClass: 'tier-b', strategyDD: '3.5%' };
+  const state = {
+    strategyName: 'Balanced Core', strategyTier: 'Balanced', strategyTierClass: 'tier-b', strategyDD: '3.5%',
+    strategyDesc: 'A non-directional options strategy on Nifty and Sensex that earns from time decay and low volatility.',
+    strategyNet: '+6.8', strategyMin: '₹10,00,000'
+  };
   function bind() {
     $$('[data-bind]').forEach(el => { const k = el.getAttribute('data-bind'); if (state[k] != null) el.textContent = state[k]; });
     $$('[data-tier-badge]').forEach(el => { el.className = 'tier ' + (state.strategyTierClass || 'tier-b'); el.textContent = state.strategyTier || ''; });
@@ -59,12 +63,8 @@
   }
 
   function resetDemo() {
-    $$('.js-autoflip').forEach(f => { f._auto = false; f.classList.remove('on'); });
-    const ts = document.getElementById('transfer-status'); if (ts) ts._sim = false;
-    state.strategyName = 'Balanced Core'; state.strategyTier = 'Balanced'; state.strategyTierClass = 'tier-b'; state.strategyDD = '3.5%';
-    bind();
-    history = ['splash'];
-    show('splash');
+    // full, pristine reset to the splash for the next session (clears all transient UI state)
+    window.location.replace(window.location.pathname + window.location.search);
   }
 
   function setTabbar(id) {
@@ -220,6 +220,9 @@
       state.strategyTier = t.getAttribute('data-tier') || state.strategyTier;
       state.strategyTierClass = t.getAttribute('data-tierclass') || state.strategyTierClass;
       state.strategyDD = t.getAttribute('data-ddlimit') || state.strategyDD;
+      state.strategyDesc = t.getAttribute('data-desc') || state.strategyDesc;
+      state.strategyNet = t.getAttribute('data-net') || state.strategyNet;
+      state.strategyMin = t.getAttribute('data-min') || state.strategyMin;
       bind();
       show(t.getAttribute('data-go') || 'strategy-detail');
       return;
@@ -275,6 +278,17 @@
   // scrim click closes
   document.addEventListener('click', function (e) {
     if (e.target.id === 'scrim') closeSheet();
+  });
+
+  // browser / OS back + forward gesture: sync the router to the URL hash.
+  // show() sets the hash on each navigation, so each forward step is a browser
+  // history entry; a back gesture reverts the hash and we navigate to it.
+  window.addEventListener('hashchange', function () {
+    const id = location.hash.slice(1);
+    if (!id || !document.getElementById(id)) return;
+    if (current && id === current.id) return; // ignore our own hash writes
+    closeSheet();
+    show(id, { back: true });
   });
 
   // ---- init ----
