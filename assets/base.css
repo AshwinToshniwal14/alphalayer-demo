@@ -1,0 +1,168 @@
+/* AlphaLayer Daylight Premium v2 - base: fonts, reset, device frame, router, motion. */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  color: var(--ink);
+  background: #d7d0c4;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ============ Device frame ============
+   MOBILE-FIRST: the default is full-bleed (fills the phone like a native app), so a real
+   device can never overflow or stick left. The framed "phone on a desk" look is opt-in
+   for wide screens (desktop preview / gallery) only. */
+html, body { overflow-x: hidden; max-width: 100%; }
+
+.stage-wrap { display: block; padding: 0; }
+.device {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  margin: 0;
+  background: var(--bg);
+  overflow: hidden;
+  isolation: isolate;
+  border: 0;
+}
+.device.bare { border: 0; border-radius: 0; box-shadow: none; }
+
+@media (min-width: 520px) {
+  .stage-wrap { padding: 26px 0; }
+  .device {
+    width: var(--device-w);
+    height: var(--device-h);
+    margin: 0 auto;
+    border: 11px solid #131109;
+    border-radius: 50px;
+    box-shadow: var(--sh-3);
+  }
+}
+
+/* ============ Screen router ============ */
+#stage { position: absolute; inset: 0; overflow: hidden; }
+
+/* Resting transform is ALWAYS none (no horizontal offset can ever stick).
+   Entrance is a one-shot fade + vertical rise animation. No blur (GPU-cheap, never janks). */
+.screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+  visibility: hidden; opacity: 0;
+  will-change: opacity;
+}
+.screen.active {
+  visibility: visible; opacity: 1; z-index: 2;
+  animation: screen-in var(--t-med) var(--ease-spring) both;
+}
+@keyframes screen-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.screen.exit-left:not(.active) { visibility: visible; opacity: 0; z-index: 1; transition: opacity var(--t-fast) var(--ease-out); }
+.screen.dark { background: #131109; color: #fff; }
+
+/* ============ Status bar ============ */
+.statusbar {
+  flex: 0 0 auto; height: 50px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 26px 0 28px;
+  font-weight: 600; font-size: 14px; color: var(--ink);
+}
+.statusbar.on-dark { color: #fff; }
+.statusbar .clock { font-variant-numeric: tabular-nums; letter-spacing: 0.2px; }
+.statusbar .sb-right { display: inline-flex; align-items: center; gap: 7px; }
+.statusbar .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+.statusbar .bars i { width: 3px; background: currentColor; border-radius: 1px; }
+.statusbar .bars i:nth-child(1){height:4px} .statusbar .bars i:nth-child(2){height:6px}
+.statusbar .bars i:nth-child(3){height:8px} .statusbar .bars i:nth-child(4){height:11px}
+.statusbar .batt { width: 23px; height: 12px; border: 1.5px solid currentColor; border-radius: 3px; position: relative; opacity: .9; }
+.statusbar .batt::before { content:''; position:absolute; inset:1.5px; width:72%; background:currentColor; border-radius:1px; }
+.statusbar .batt::after { content:''; position:absolute; right:-3px; top:3.5px; width:2px; height:5px; background:currentColor; border-radius:0 1px 1px 0; }
+
+/* ============ App bar ============ */
+.appbar { flex: 0 0 auto; display: flex; align-items: center; gap: var(--s3); padding: 8px 20px 12px; }
+.appbar .grow { flex: 1; min-width: 0; }
+.appbar .eyebrow { font-size: var(--fs-cap); color: var(--ink-mute); font-weight: 600; letter-spacing: .2px; }
+.appbar .title { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 700; line-height: 1.05; letter-spacing: -0.4px; }
+
+.iconbtn {
+  width: 42px; height: 42px; flex: 0 0 auto;
+  border-radius: var(--r-pill); border: 1px solid var(--hairline);
+  background: var(--card); color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: var(--sh-1);
+  transition: transform var(--t-fast) var(--ease-spring), background var(--t-fast);
+}
+.iconbtn:active { transform: scale(0.88); }
+.iconbtn.ghost { border-color: transparent; background: transparent; box-shadow: none; }
+
+.avatar {
+  width: 42px; height: 42px; flex: 0 0 auto; border-radius: var(--r-pill);
+  background: linear-gradient(135deg, var(--indigo-2), var(--indigo));
+  color: #fff; font-weight: 700; font-size: 15px;
+  display: flex; align-items: center; justify-content: center; box-shadow: var(--sh-indigo);
+}
+
+/* ============ Scroll body ============ */
+.body { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 4px 20px 28px; -webkit-overflow-scrolling: touch; }
+.body.has-tabbar { padding-bottom: 108px; }
+.body.has-cta { padding-bottom: 120px; }
+.body::-webkit-scrollbar { width: 0; height: 0; }
+
+.footer {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 16px 20px 22px;
+  background: linear-gradient(to top, var(--bg) 64%, transparent);
+  z-index: 5;
+}
+
+/* ============ Typography ============ */
+.display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.5px; line-height: 1.05; }
+.t-title { font-family: var(--font-display); font-size: var(--fs-title); font-weight: 700; letter-spacing: -0.6px; line-height: 1.1; }
+.t-h2 { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.4px; line-height: 1.12; }
+.t-section { font-size: var(--fs-section); font-weight: 700; letter-spacing: -0.2px; }
+.t-body { font-size: var(--fs-body); color: var(--ink); }
+.t-soft { color: var(--ink-soft); }
+.t-mute { color: var(--ink-mute); }
+.t-label { font-size: var(--fs-label); color: var(--ink-soft); }
+.t-cap { font-size: var(--fs-cap); color: var(--ink-mute); }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.3px; }
+.pos { color: var(--green); } .neg { color: var(--red); } .indigo { color: var(--indigo); }
+.center { text-align: center; }
+.stack > * + * { margin-top: var(--s3); }
+.stack-lg > * + * { margin-top: var(--s5); }
+.row { display: flex; align-items: center; gap: var(--s3); }
+.row-tween { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.sec { margin-top: var(--s6); }
+.sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s3); }
+hr.div { border: 0; height: 1px; background: var(--hairline); margin: var(--s4) 0; }
+
+/* ============ Motion: blur-up staggered reveal ============ */
+.screen.active .reveal {
+  animation: reveal-up 0.6s var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 60ms);
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.countup { font-variant-numeric: tabular-nums; }
+@keyframes meter-grow { from { width: 0; } }
+.screen.active .bar-grow { animation: bar-grow 0.7s var(--ease-spring) both; transform-origin: bottom; animation-delay: .1s; }
+@keyframes bar-grow { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+
+.skeleton { background: linear-gradient(100deg, var(--hairline) 30%, var(--bg-warm) 50%, var(--hairline) 70%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; border-radius: var(--r-sm); }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes pulse-dot { 0%,100%{ box-shadow: 0 0 0 0 rgba(14,158,99,.5);} 70%{ box-shadow:0 0 0 7px rgba(14,158,99,0);} }
+@keyframes pop-in { 0%{ transform: scale(.5); opacity: 0;} 60%{ transform: scale(1.08);} 100%{ transform: scale(1); opacity:1;} }

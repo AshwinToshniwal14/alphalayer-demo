@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlphaLayer - Prototype</title>
+<link rel="stylesheet" href="assets/tokens.css?v=5">
+<link rel="stylesheet" href="assets/base.css?v=5">
+<link rel="stylesheet" href="assets/components.css?v=5">
+<style>
+  body { background: var(--bg); }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 60px 30px 96px; }
+  .brandrow { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg,var(--indigo-2),var(--indigo)); box-shadow: var(--sh-indigo); display:flex;align-items:center;justify-content:center; }
+  .kicker { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-mute); font-weight: 700; }
+  h1.big { font-family: var(--font-display); font-size: 52px; font-weight: 800; letter-spacing: -1.6px; margin-top: 22px; color: var(--ink); }
+  .lede { color: var(--ink-soft); margin-top: 14px; max-width: 600px; font-size: 17px; }
+  .play { display:inline-flex; align-items:center; gap:10px; margin-top: 24px; background: var(--indigo); color:#fff; text-decoration:none; padding: 15px 24px; border-radius: var(--r-btn); font-weight:700; box-shadow: var(--sh-indigo); transition: transform .2s var(--ease-spring); }
+  .play:active { transform: scale(.97); }
+  .smallnote { color: var(--ink-mute); font-size: 13px; margin-top: 16px; }
+  .grouphead { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-mute); margin: 60px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--hairline-2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(216px, 1fr)); gap: 40px 26px; margin-top: 34px; }
+  .item { display:flex; flex-direction:column; align-items:center; }
+  .item a.shot { display:block; width:100%; border-radius: 26px; overflow:hidden; box-shadow: var(--sh-2); transition: transform .28s var(--ease-spring), box-shadow .28s var(--ease-spring); }
+  .item a.shot:hover { transform: translateY(-6px); box-shadow: var(--sh-3); }
+  .item img { width: 100%; display:block; }
+  .cap { margin-top: 15px; text-align:center; }
+  .cap .n { font-weight: 700; font-size: 14px; }
+  .cap .o { display:inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--indigo); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandrow">
+    <span class="logo"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-8"/></svg></span>
+    <span class="kicker">Prototype &middot; Daylight Premium</span>
+  </div>
+  <h1 class="big">AlphaLayer</h1>
+  <p class="lede">A working prototype of an algo income product for new-age affluent investors. Tap "Play the full flow" to click through it live with transitions, or open any screen below.</p>
+  <a class="play" href="app.html">Play the full flow
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9z"/></svg>
+  </a>
+  <p class="smallnote">All figures illustrative and net of brokerage. Past performance does not indicate future returns.</p>
+
+  <h2 class="grouphead">Onboarding</h2>
+  <div class="grid" id="g-onb"></div>
+  <h2 class="grouphead">Connect &amp; transfer</h2>
+  <div class="grid" id="g-tx"></div>
+  <h2 class="grouphead">Profile &amp; select</h2>
+  <div class="grid" id="g-sel"></div>
+  <h2 class="grouphead">Home, reporting &amp; reconciliation</h2>
+  <div class="grid" id="g-app"></div>
+  <h2 class="grouphead">RM, alerts &amp; account</h2>
+  <div class="grid" id="g-rm"></div>
+</div>
+
+<script>
+  const groups = {
+    'g-onb': [['splash','Welcome'],['edu','Education'],['phone','Mobile'],['otp','Verify'],['pan','PAN']],
+    'g-tx': [['discovery','Accounts found'],['aa-consent','Data consent'],['transfer-intro','Bring holdings'],['transfer-select','Choose holdings'],['transfer-method','Transfer method'],['transfer-cdsl','Authorize'],['transfer-status','Transfer tracker'],['transfer-done','Transferred']],
+    'g-sel': [['risk-quiz','Risk quiz'],['risk-result','Your profile'],['marketplace','Strategies'],['strategy-detail','Strategy detail'],['risk-disclosure','Risk disclosure'],['subscribe','Subscribe consent'],['pledge','Pledge'],['cash','Cash check'],['cdsl-pledge','CDSL pledge'],['exec-consent','Execution consent'],['activation','Activated']],
+    'g-app': [['home','Home'],['strategy-live','Strategy live'],['reports','Reports'],['daily','Daily'],['statement','Statement'],['reconciliation','Reconciliation']],
+    'g-rm': [['rm-chat','RM chat'],['alerts','Alerts'],['alert-detail','Drawdown alert'],['portfolio','Portfolio'],['profile','Account'],['components','Design system']]
+  };
+  for (const [gid, items] of Object.entries(groups)) {
+    const g = document.getElementById(gid);
+    items.forEach(([id, name]) => {
+      const el = document.createElement('div');
+      el.className = 'item';
+      el.innerHTML = `<a class="shot" href="app.html#${id}"><img loading="lazy" src="shots/${id}.png" alt="${name}"></a>`
+        + `<div class="cap"><div class="n">${name}</div><a class="o" href="app.html#${id}">Open live</a></div>`;
+      g.appendChild(el);
+    });
+  }
+</script>
+</body>
+</html>

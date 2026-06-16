@@ -1,0 +1,75 @@
+/* AlphaLayer - "Daylight Premium" v2 design tokens.
+   Warm, human, premium. Distinctive type, layered soft depth, indigo + fresh green. */
+
+:root {
+  /* ---- Surfaces ---- */
+  --bg: #FAF6F0;          /* warm cream app background */
+  --bg-warm: #F1EAE0;     /* deeper warm section background */
+  --card: #FFFFFF;        /* card surface */
+  --card-2: #FBF8F3;      /* nested / secondary card */
+  --ink: #191712;         /* primary text (warm near-black) */
+  --ink-soft: #6B6359;    /* secondary text */
+  --ink-mute: #9E968A;    /* tertiary / captions */
+  --hairline: #EDE6DA;    /* hairline borders / dividers */
+  --hairline-2: #E0D8CA;
+
+  /* ---- Accents ---- */
+  --indigo: #4B40E0;      /* primary brand / actions */
+  --indigo-2: #6E63F2;    /* gradient partner */
+  --indigo-press: #3A30C2;
+  --indigo-soft: #ECEBFD; /* indigo tint background */
+  --indigo-ink: #362FB0;  /* indigo text on tint */
+
+  --green: #0E9E63;       /* gain */
+  --green-2: #2FBE85;
+  --green-soft: #E1F5EB;
+  --red: #E04848;         /* loss */
+  --red-soft: #FBEAEA;
+  --amber: #EE9A1F;       /* caution */
+  --amber-soft: #FCEFD7;
+
+  --on-indigo: #FFFFFF;
+  --on-indigo-mute: #C9C5F7;
+
+  /* ---- Radii ---- */
+  --r-xs: 10px; --r-sm: 14px; --r-md: 18px; --r-lg: 24px; --r-xl: 30px;
+  --r-btn: 16px; --r-pill: 999px;
+
+  /* ---- Spacing (4px grid) ---- */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px;
+  --s6: 24px; --s7: 28px; --s8: 32px; --s10: 40px; --s12: 48px;
+
+  /* ---- Layered soft depth (premium) ---- */
+  --sh-1: 0 1px 2px rgba(25,23,18,.04), 0 1px 1px rgba(25,23,18,.03);
+  --sh-2: 0 1px 3px rgba(25,23,18,.05), 0 8px 16px -6px rgba(25,23,18,.10), 0 20px 40px -16px rgba(25,23,18,.12);
+  --sh-3: 0 10px 22px -10px rgba(25,23,18,.16), 0 34px 64px -22px rgba(25,23,18,.24);
+  --sh-indigo: 0 10px 26px -6px rgba(75, 64, 224, 0.40);
+  --sh-green: 0 10px 26px -6px rgba(14, 158, 99, 0.34);
+
+  /* ---- Type ---- */
+  --font-display: 'Bricolage Grotesque', 'Hanken Grotesk', -apple-system, sans-serif;
+  --font-ui: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --fs-hero: 44px;
+  --fs-title: 28px;
+  --fs-h2: 22px;
+  --fs-section: 17px;
+  --fs-body: 15px;
+  --fs-label: 13px;
+  --fs-cap: 12px;
+  --fs-data: 15px;
+
+  /* ---- Motion (transitions.dev-inspired) ---- */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 0.2s;
+  --t-med: 0.42s;
+  --t-slow: 0.6s;
+
+  --device-w: 390px;
+  --device-h: 844px;
+
+  --meter-grad: linear-gradient(90deg, #16B978 0%, #16B978 30%, #EFA52C 60%, #E04848 90%, #E04848 100%);
+}
