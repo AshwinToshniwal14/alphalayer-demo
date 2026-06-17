@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AlphaLayer - Prototype</title>
-<link rel="stylesheet" href="assets/tokens.css?v=6">
-<link rel="stylesheet" href="assets/base.css?v=6">
-<link rel="stylesheet" href="assets/components.css?v=6">
+<link rel="stylesheet" href="assets/tokens.css?v=7">
+<link rel="stylesheet" href="assets/base.css?v=7">
+<link rel="stylesheet" href="assets/components.css?v=7">
 <style>
   body { background: var(--bg); }
   .wrap { max-width: 1220px; margin: 0 auto; padding: 60px 30px 96px; }
@@ -44,7 +44,7 @@
 
   <h2 class="grouphead">Onboarding</h2>
   <div class="grid" id="g-onb"></div>
-  <h2 class="grouphead">Connect &amp; transfer</h2>
+  <h2 class="grouphead">Connect, transfer &amp; setup</h2>
   <div class="grid" id="g-tx"></div>
   <h2 class="grouphead">Profile &amp; select</h2>
   <div class="grid" id="g-sel"></div>
@@ -56,8 +56,8 @@
 
 <script>
   const groups = {
-    'g-onb': [['splash','Welcome'],['edu','Education'],['phone','Mobile'],['otp','Verify'],['pan','PAN']],
-    'g-tx': [['discovery','Accounts found'],['aa-consent','Data consent'],['transfer-intro','Bring holdings'],['transfer-select','Choose holdings'],['transfer-method','Transfer method'],['transfer-cdsl','Authorize'],['transfer-status','Transfer tracker'],['transfer-done','Transferred']],
+    'g-onb': [['offerings','Welcome'],['login','Login'],['preference','Preference'],['coming-soon','Coming soon'],['edu','Education'],['phone','Mobile'],['otp','Verify'],['pan','PAN']],
+    'g-tx': [['discovery','Accounts found'],['broker-consent','Broker consent'],['attention','Attention needed'],['transfer-intro','Bring holdings'],['transfer-select','Choose holdings'],['transfer-method','Transfer method'],['transfer-cdsl','Authorize'],['transfer-done','Transfer requested']],
     'g-sel': [['risk-quiz','Risk quiz'],['risk-result','Your profile'],['marketplace','Strategies'],['strategy-detail','Strategy detail'],['risk-disclosure','Risk disclosure'],['subscribe','Subscribe consent'],['pledge','Pledge'],['cash','Cash check'],['cdsl-pledge','CDSL pledge'],['exec-consent','Execution consent'],['activation','Activated']],
     'g-app': [['home','Home'],['strategy-live','Strategy live'],['reports','Reports'],['daily','Daily'],['statement','Statement'],['reconciliation','Reconciliation']],
     'g-rm': [['rm-chat','RM chat'],['alerts','Alerts'],['alert-detail','Drawdown alert'],['portfolio','Portfolio'],['profile','Account'],['components','Design system']]

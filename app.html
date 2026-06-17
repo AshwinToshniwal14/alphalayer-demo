@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AlphaLayer</title>
-<link rel="stylesheet" href="assets/tokens.css?v=6">
-<link rel="stylesheet" href="assets/base.css?v=6">
-<link rel="stylesheet" href="assets/components.css?v=6">
+<link rel="stylesheet" href="assets/tokens.css?v=7">
+<link rel="stylesheet" href="assets/base.css?v=7">
+<link rel="stylesheet" href="assets/components.css?v=7">
 </head>
 <body>
 <div class="stage-wrap">
   <div class="device" id="device">
-    <div id="stage" data-start="splash">
+    <div id="stage" data-start="offerings">
 
       <!-- ========================= A. ONBOARDING ========================= -->
 
-      <!-- Splash -->
-      <section class="screen dark" id="splash">
+      <!-- Offerings / welcome -->
+      <section class="screen dark" id="offerings">
         <div class="statusbar on-dark"><span class="clock">9:41</span><span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
         <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;background:radial-gradient(130% 100% at 50% 0%, #221F18 0%, #15130f 60%);">
           <div class="reveal" style="--i:0;width:62px;height:62px;border-radius:20px;background:linear-gradient(135deg,#6D64F0,#4F46E5);box-shadow:var(--sh-indigo);display:flex;align-items:center;justify-content:center;margin-bottom:22px;">
@@ -26,9 +26,59 @@
           <div class="reveal" style="--i:2;color:#A39C90;font-size:16px;margin-top:10px;max-width:260px;">Put your idle portfolio to work. Quietly, and on your terms.</div>
         </div>
         <div class="footer" style="background:none;">
-          <button class="btn btn-primary reveal" style="--i:3" data-go="edu">Get started</button>
-          <div class="text-center-link"><a class="linkbtn reveal" style="--i:4;color:#A39C90;" data-go="phone">I already have an account</a></div>
+          <button class="btn btn-primary reveal" style="--i:3" data-go="preference">Open Demat account</button>
+          <button class="btn btn-line reveal" style="--i:4;color:#fff;border-color:rgba(255,255,255,.22);margin-top:10px;" data-go="login">Login</button>
         </div>
+      </section>
+
+      <!-- Login -->
+      <section class="screen" id="login">
+        <div class="statusbar"><span class="clock">9:41</span><span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
+        <div class="appbar"><button class="iconbtn ghost" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow"></div></div>
+        <div class="body has-cta">
+          <h1 class="t-title reveal" style="--i:0">Welcome back</h1>
+          <p class="t-soft reveal" style="--i:1;margin-top:8px;">Log in with your mobile number and PIN.</p>
+          <div class="sec reveal" style="--i:2">
+            <div class="phone-grp">
+              <span class="prefix"><span class="flag"><span></span><span></span><span></span></span>+91</span>
+              <input class="input" inputmode="numeric" value="98765 43210">
+            </div>
+            <input class="input" type="password" inputmode="numeric" value="------" style="font-family:var(--font-mono);letter-spacing:6px;text-align:center;margin-top:12px;" maxlength="6">
+            <div class="lockline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your 6-digit PIN, never shared.</div>
+          </div>
+        </div>
+        <div class="footer"><button class="btn btn-primary" data-go="home">Log in</button><div class="text-center-link"><a class="linkbtn" data-go="otp">Forgot PIN? Use OTP</a></div></div>
+      </section>
+
+      <!-- Preference (first-time) -->
+      <section class="screen" id="preference">
+        <div class="statusbar"><span class="clock">9:41</span><span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
+        <div class="appbar"><button class="iconbtn ghost" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow"></div></div>
+        <div class="body has-cta">
+          <h1 class="t-title reveal" style="--i:0">What brings you here?</h1>
+          <p class="t-soft reveal" style="--i:1;margin-top:8px;">We'll set up your experience around it. You can do the rest later.</p>
+          <a class="card-link card sec reveal" style="--i:2" data-go="edu">
+            <div class="row"><span class="ic-tile" style="background:var(--indigo-soft)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h4l2 5 4-12 2 7h6"/></svg></span><div class="grow"><div class="t-section">Algo strategies</div><div class="note">Put idle holdings to work with vetted, risk-tiered strategies.</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9C958B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+          </a>
+          <a class="card-link card sec reveal" style="--i:3" data-go="coming-soon">
+            <div class="row"><span class="ic-tile" style="background:var(--green-soft)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0FA968" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-6"/></svg></span><div class="grow"><div class="t-section">Mutual funds</div><div class="note">SIPs and direct funds.</div></div><span class="t-cap">Soon</span></div>
+          </a>
+          <a class="card-link card sec reveal" style="--i:4" data-go="coming-soon">
+            <div class="row"><span class="ic-tile" style="background:var(--bg-warm)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6A645B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div class="grow"><div class="t-section">Equity</div><div class="note">Stocks, IPOs and intraday.</div></div><span class="t-cap">Soon</span></div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Coming soon (stub) -->
+      <section class="screen" id="coming-soon">
+        <div class="statusbar"><span class="clock">9:41</span><span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
+        <div class="appbar"><button class="iconbtn ghost" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow"></div></div>
+        <div class="body has-cta" style="display:flex;flex-direction:column;justify-content:center;text-align:center;">
+          <div class="ic-tile reveal" style="--i:0;width:74px;height:74px;border-radius:24px;background:var(--indigo-soft);margin:0 auto 22px;"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 8v4l3 2"/></svg></div>
+          <h1 class="t-title reveal" style="--i:1">Coming soon</h1>
+          <p class="t-soft reveal" style="--i:2;margin-top:10px;max-width:300px;margin-left:auto;margin-right:auto;">Mutual funds and equity are on the way. For now, AlphaLayer focuses on algo strategies for your existing holdings.</p>
+        </div>
+        <div class="footer"><button class="btn btn-primary" data-go="preference">Explore algo strategies</button></div>
       </section>
 
       <!-- Education carousel -->
@@ -115,7 +165,7 @@
         <div class="footer"><button class="btn btn-primary" data-go="discovery">Continue</button></div>
       </section>
 
-      <!-- ========================= B. CONNECT & TRANSFER ========================= -->
+      <!-- ========================= B. CONNECT (onboarding) ========================= -->
 
       <!-- AA discovery -->
       <section class="screen" id="discovery">
@@ -123,19 +173,19 @@
         <div class="appbar"><button class="iconbtn ghost" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow"></div><span class="t-cap">Step 3 of 4</span></div>
         <div class="body has-cta">
           <h1 class="t-title reveal" style="--i:0">Here's what we found</h1>
-          <p class="t-soft reveal" style="--i:1;margin-top:8px;">Linked to your PAN. Toggle off anything you'd rather leave out.</p>
+          <p class="t-soft reveal" style="--i:1;margin-top:8px;">Shared by your broker once you authorize it. Toggle off anything you'd rather leave out.</p>
           <div class="list sec reveal" style="--i:2">
             <div class="li"><span class="logo-badge">Z</span><div class="grow"><div class="nm">Zerodha</div><div class="meta">Demat &middot; ****4821</div></div><div class="toggle on" data-toggle></div></div>
             <div class="li"><span class="logo-badge" style="background:#00B386">G</span><div class="grow"><div class="nm">Groww</div><div class="meta">Mutual Funds &middot; ****1290</div></div><div class="toggle on" data-toggle></div></div>
             <div class="li"><span class="logo-badge" style="background:#004C8F">H</span><div class="grow"><div class="nm">HDFC Bank</div><div class="meta">Demat &middot; ****7740</div></div><div class="toggle on" data-toggle></div></div>
           </div>
-          <p class="note sec reveal" style="--i:3">Strategies run on a new AlphaLayer account. The rest are shown so you see your whole picture.</p>
+          <p class="note sec reveal" style="--i:3">Strategies run on a new AlphaLayer account with our partner broker. The rest are shown so you see your whole picture.</p>
         </div>
-        <div class="footer"><button class="btn btn-primary" data-go="aa-consent">Connect securely</button></div>
+        <div class="footer"><button class="btn btn-primary" data-go="broker-consent">Continue</button></div>
       </section>
 
-      <!-- AA consent -->
-      <section class="screen" id="aa-consent">
+      <!-- Broker-mediated consent -->
+      <section class="screen" id="broker-consent">
         <div class="statusbar"><span class="clock">9:41</span><span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
         <div class="appbar"><button class="iconbtn ghost" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow"></div><span class="t-cap">Step 4 of 4</span></div>
         <div class="body has-cta">
@@ -145,10 +195,42 @@
             <div class="bullet" style="margin-bottom:18px;"><span class="bi" style="background:var(--indigo-soft)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><div style="font-weight:600">What we can't</div><div class="note">Passwords, login details, or anything we could trade with.</div></div></div>
             <div class="bullet"><span class="bi" style="background:var(--bg-warm)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6A645B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg></span><div><div style="font-weight:600">For how long</div><div class="note">12 months. Revoke it whenever you like.</div></div></div>
           </div>
-          <div class="card indigo-tint sec reveal" style="--i:2"><p class="t-body" style="color:var(--indigo-ink)">Finvu, an RBI-licensed Account Aggregator, manages this consent. You'll approve it in their app and come straight back.</p></div>
+          <div class="card indigo-tint sec reveal" style="--i:2"><p class="t-body" style="color:var(--indigo-ink)">Your holdings are shared by your broker under an authorization you give them, not pulled by us. You'll approve it on the broker's page and come straight back.</p></div>
+          <p class="disclaimer sec reveal" style="--i:3">AlphaLayer is an Authorized Person of the broker and accesses this data only through them, per SEBI norms. The authorization is revocable anytime.</p>
         </div>
-        <div class="footer"><button class="btn btn-primary" data-go="transfer-intro">Approve with Finvu</button></div>
+        <div class="footer"><button class="btn btn-primary" data-go="risk-quiz">Authorize via your broker</button></div>
       </section>
+
+      <!-- ========================= B2. POST-ONBOARDING SETUP (Attention needed) ========================= -->
+
+      <!-- Attention needed: setup hub -->
+      <section class="screen" id="attention">
+        <div class="statusbar"><span class="clock">9:41</span><span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
+        <div class="appbar"><button class="iconbtn ghost" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow"><div class="title">Finish setting up</div></div></div>
+        <div class="body has-cta">
+          <div class="card amber-tint reveal" style="--i:0">
+            <div class="row"><span class="ic-tile" style="background:#fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg></span><div class="grow"><div class="t-section" style="color:#B5760A">A few things to finish</div><div class="note">Your AlphaLayer demat is opening, which usually takes 1 to 2 days. We'll do the rest together as it's ready.</div></div></div>
+          </div>
+
+          <div class="card sec reveal" style="--i:1">
+            <div class="row-tween"><div><div class="nm">Open AlphaLayer demat</div><div class="meta">With our partner broker</div></div><span class="pill pill-amber"><span class="dot dot-amber live"></span>Opening</span></div>
+          </div>
+
+          <div class="t-label sec reveal" style="--i:2;margin-bottom:8px">Next steps</div>
+          <a class="card-link card reveal" style="--i:3" data-go="transfer-intro">
+            <div class="row"><span class="ic-tile" style="background:var(--indigo-soft)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div class="grow"><div class="t-section" style="font-size:15px">Transfer your holdings</div><div class="note">Move a slice into your AlphaLayer demat</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9C958B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+          </a>
+          <a class="card-link card sec reveal" style="--i:4" data-go="pledge">
+            <div class="row"><span class="ic-tile" style="background:var(--bg-warm)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6A645B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.6v5.2c0 4.3-2.9 7.2-7 8.6-4.1-1.4-7-4.3-7-8.6V5.6L12 3z"/></svg></span><div class="grow"><div class="t-section" style="font-size:15px">Pledge collateral &amp; cash</div><div class="note">After your transfer settles</div></div><span class="t-cap">Locked</span></div>
+          </a>
+          <a class="card-link card sec reveal" style="--i:5" data-go="exec-consent">
+            <div class="row"><span class="ic-tile" style="background:var(--bg-warm)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6A645B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span><div class="grow"><div class="t-section" style="font-size:15px">Authorize execution</div><div class="note">Let the strategy trade</div></div><span class="t-cap">Locked</span></div>
+          </a>
+        </div>
+        <div class="footer"><button class="btn btn-primary" data-go="transfer-intro">Transfer your holdings</button></div>
+      </section>
+
+      <!-- ========================= B2a. TRANSFER (post-onboarding) ========================= -->
 
       <!-- Transfer intro -->
       <section class="screen" id="transfer-intro">
@@ -179,6 +261,7 @@
             <div class="hold" data-amt="155000"><span class="check on" data-toggle><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div class="grow"><div class="nm">Infosys</div><div class="meta">100 qty &middot; Zerodha</div><div class="rec">Recommended</div></div><div class="right"><div class="amt">&#8377;1,55,000</div></div></div>
             <div class="hold" data-amt="298000"><span class="check" data-toggle><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div class="grow"><div class="nm">ICICI Bank</div><div class="meta">250 qty &middot; Zerodha</div></div><div class="right"><div class="amt">&#8377;2,98,000</div></div></div>
           </div>
+          <p class="note sec reveal" style="--i:2">Only demat equity can be moved here. Your Groww mutual funds stay where they are; your RM can help if you want to bring those across later.</p>
         </div>
         <div class="footer">
           <div class="row-tween" style="margin-bottom:10px"><span class="t-label num" data-sum-out="transfer">&#8377;15,03,000 selected</span><span class="t-cap">target &#8377;15,00,000</span></div>
@@ -193,12 +276,13 @@
         <div class="appbar"><button class="iconbtn ghost" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow"><div class="title">How should we move them?</div></div></div>
         <div class="body has-cta">
           <a class="card-link card reveal" style="--i:0;border:2px solid var(--indigo)" data-go="transfer-cdsl">
-            <div class="row-tween"><div class="row"><span class="ic-tile" style="background:var(--indigo-soft)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span><div><div class="t-section">Online via CDSL</div><div class="note">Approve with an OTP. Fastest.</div></div></div><span class="pill pill-indigo">Recommended</span></div>
+            <div class="row-tween"><div class="row"><span class="ic-tile" style="background:var(--indigo-soft)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span><div><div class="t-section">Online via CDSL</div><div class="note">Approve with an OTP. Fastest. For CDSL demats only.</div></div></div><span class="pill pill-indigo">Recommended</span></div>
           </a>
           <a class="card-link card sec reveal" style="--i:1" data-go="transfer-cdsl">
-            <div class="row"><span class="ic-tile" style="background:var(--bg-warm)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6A645B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></span><div><div class="t-section">Concierge transfer</div><div class="note">Your RM handles the paperwork end to end. 2 to 3 days.</div></div></div>
+            <div class="row"><span class="ic-tile" style="background:var(--bg-warm)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6A645B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></span><div><div class="t-section">Concierge transfer</div><div class="note">Your RM handles the paperwork end to end. Needed for NSDL demats. 2 to 3 days.</div></div></div>
           </a>
-          <p class="note sec reveal" style="--i:2">Either way, your RM tracks it and keeps you posted.</p>
+          <div class="card amber-tint sec reveal" style="--i:2"><div class="row"><span class="ic-tile" style="background:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg></span><div class="t-body" style="color:#8a5a06">On an NSDL demat, or holding mutual funds outside demat? The online route won't work; your RM will arrange it for you.</div></div></div>
+          <p class="note sec reveal" style="--i:3">Either way, your RM tracks it and keeps you posted.</p>
         </div>
       </section>
 
@@ -211,34 +295,7 @@
           <h1 class="t-title reveal" style="--i:1">Authorize on CDSL</h1>
           <p class="t-soft reveal" style="--i:2;margin-top:12px;max-width:300px;margin-left:auto;margin-right:auto;">We'll take you to CDSL's secure page. Enter the OTP sent to your phone and email to authorize the move. AlphaLayer never sees it.</p>
         </div>
-        <div class="footer"><button class="btn btn-primary" data-go="transfer-status">Continue to CDSL</button><p class="note center" style="margin-top:10px">Handled entirely by CDSL.</p></div>
-      </section>
-
-      <!-- Transfer status tracker -->
-      <section class="screen" id="transfer-status">
-        <div class="statusbar"><span class="clock">9:41</span><span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
-        <div class="appbar"><button class="iconbtn ghost" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow"><div class="title">Transfer in progress</div></div></div>
-        <div class="body has-cta">
-          <div class="card reveal" style="--i:0">
-            <div class="row-tween"><div><div class="t-label">Moving</div><div class="metric-md num" style="margin-top:4px">&#8377;15,03,000</div></div><span class="pill pill-amber js-tpill"><span class="dot dot-amber live"></span>In transit</span></div>
-            <div class="prog" style="margin-top:16px"><i class="js-tprog" style="width:48%;transition:width 1s var(--ease-spring)"></i></div>
-            <div class="meter-foot"><span>Started today, 9:38</span><span>Est. by tomorrow 11:00</span></div>
-          </div>
-          <div class="card sec reveal" style="--i:1">
-            <div class="tl">
-              <div class="tl-step done"><span class="node"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div class="ttl">Request placed</div><div class="sub">3 holdings &middot; today 9:38</div></div>
-              <div class="tl-step done"><span class="node"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div class="ttl">Authorized on CDSL</div><div class="sub">OTP verified &middot; today 9:41</div></div>
-              <div class="tl-step active"><span class="node"></span><div class="ttl">Securities in transit</div><div class="sub">Zerodha to AlphaLayer demat</div></div>
-              <div class="tl-step"><span class="node"></span><div class="ttl">Settled and ready to pledge</div><div class="sub">Expected tomorrow</div></div>
-            </div>
-          </div>
-          <div class="card sec reveal" style="--i:2;display:flex;align-items:center;gap:13px">
-            <span class="avatar" style="background:linear-gradient(135deg,#34D399,#0FA968);box-shadow:var(--sh-green)">RA</span>
-            <div class="grow"><div style="font-weight:600">Riya, your RM</div><div class="note">Watching this for you. I'll ping you the moment it lands.</div></div>
-            <button class="iconbtn" data-go="rm-chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
-          </div>
-        </div>
-        <div class="footer"><button class="btn btn-primary is-off js-tcontinue" disabled data-go="transfer-done">Settling your transfer...</button><div class="text-center-link"><a class="linkbtn" data-go="transfer-done">Skip the wait</a></div></div>
+        <div class="footer"><button class="btn btn-primary" data-go="transfer-done">Continue to CDSL</button><p class="note center" style="margin-top:10px">Handled entirely by CDSL.</p></div>
       </section>
 
       <!-- Transfer done -->
@@ -246,11 +303,11 @@
         <div class="statusbar"><span class="clock">9:41</span><span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
         <div class="appbar"><div class="grow"></div></div>
         <div class="body has-cta" style="display:flex;flex-direction:column;justify-content:center;text-align:center;">
-          <div class="success-ring"><div class="core"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div></div>
-          <h1 class="t-title reveal" style="--i:1;margin-top:24px">Your holdings are here</h1>
-          <p class="t-soft reveal" style="--i:2;margin-top:10px;max-width:300px;margin-left:auto;margin-right:auto;"><span class="num">&#8377;15,03,000</span> settled in your AlphaLayer demat, in your name. Now let's match you to the right strategy.</p>
+          <div class="ic-tile reveal" style="--i:0;width:74px;height:74px;border-radius:50%;background:var(--indigo-soft);margin:0 auto"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 8v4l3 2"/></svg></div>
+          <h1 class="t-title reveal" style="--i:1;margin-top:24px">Transfer requested</h1>
+          <p class="t-soft reveal" style="--i:2;margin-top:10px;max-width:300px;margin-left:auto;margin-right:auto;">We've sent the request for <span class="num">&#8377;15,03,000</span> of holdings. It usually lands in your AlphaLayer demat within 1 to 2 days. Your RM will let you know the moment it does.</p>
         </div>
-        <div class="footer"><button class="btn btn-primary" data-go="risk-quiz">Set your risk profile</button></div>
+        <div class="footer"><button class="btn btn-primary" data-go="attention">Back to setup</button></div>
       </section>
 
       <!-- ========================= C. RISK PROFILING ========================= -->
@@ -258,31 +315,24 @@
       <!-- Risk questionnaire (multi-step) -->
       <section class="screen" id="risk-quiz">
         <div class="statusbar"><span class="clock">9:41</span><span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
-        <div class="appbar"><button class="iconbtn ghost" data-prev-step><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow"><div class="t-section">Find your fit</div></div><span class="t-cap js-stepcount">1 of 3</span></div>
-        <div class="prog" style="margin:0 20px 6px;height:4px"><i class="js-stepprog" style="width:33%"></i></div>
+        <div class="appbar"><button class="iconbtn ghost" data-prev-step><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow"><div class="t-section">Find your fit</div></div><span class="t-cap js-stepcount">1 of 2</span></div>
+        <div class="prog" style="margin:0 20px 6px;height:4px"><i class="js-stepprog" style="width:50%"></i></div>
         <div class="body has-cta">
           <div data-step>
-            <h1 class="t-h2" style="margin:8px 0 16px">If your strategy dropped 3% in a tough week, you would...</h1>
+            <h1 class="t-h2" style="margin:8px 0 8px">What's the biggest dip you could sit through without losing sleep?</h1>
+            <p class="t-soft" style="margin:0 0 16px">This is a temporary drop from the peak, not a permanent loss. It sets the strategies we'll show you.</p>
             <div class="list">
-              <div class="li picked" data-pick="q1"><span class="radio"></span><div class="grow"><div class="nm">Stay calm, it's part of the plan</div></div></div>
-              <div class="li" data-pick="q1"><span class="radio"></span><div class="grow"><div class="nm">Feel uneasy but hold</div></div></div>
-              <div class="li" data-pick="q1"><span class="radio"></span><div class="grow"><div class="nm">Want to pause immediately</div></div></div>
+              <div class="li" data-pick="q1"><span class="radio"></span><div class="grow"><div class="nm">Up to 5%</div><div class="meta">Keep it calm. Small, rare dips only.</div></div></div>
+              <div class="li picked" data-pick="q1"><span class="radio"></span><div class="grow"><div class="nm">Up to 10%</div><div class="meta">Some swings are fine for a steadier yield.</div></div></div>
+              <div class="li" data-pick="q1"><span class="radio"></span><div class="grow"><div class="nm">15% or more</div><div class="meta">I can ride bigger drops for higher returns.</div></div></div>
             </div>
           </div>
           <div data-step>
-            <h1 class="t-h2" style="margin:8px 0 16px">How long can this money stay invested?</h1>
+            <h1 class="t-h2" style="margin:8px 0 16px">In a rough stretch, you would...</h1>
             <div class="list">
-              <div class="li" data-pick="q2"><span class="radio"></span><div class="grow"><div class="nm">Under a year</div></div></div>
-              <div class="li picked" data-pick="q2"><span class="radio"></span><div class="grow"><div class="nm">1 to 3 years</div></div></div>
-              <div class="li" data-pick="q2"><span class="radio"></span><div class="grow"><div class="nm">3 years or more</div></div></div>
-            </div>
-          </div>
-          <div data-step>
-            <h1 class="t-h2" style="margin:8px 0 16px">What matters most to you here?</h1>
-            <div class="list">
-              <div class="li" data-pick="q3"><span class="radio"></span><div class="grow"><div class="nm">Protect capital above all</div></div></div>
-              <div class="li picked" data-pick="q3"><span class="radio"></span><div class="grow"><div class="nm">A steady added yield</div></div></div>
-              <div class="li" data-pick="q3"><span class="radio"></span><div class="grow"><div class="nm">Higher yield, more swings</div></div></div>
+              <div class="li" data-pick="q2"><span class="radio"></span><div class="grow"><div class="nm">Stay calm, it's part of the plan</div></div></div>
+              <div class="li picked" data-pick="q2"><span class="radio"></span><div class="grow"><div class="nm">Feel uneasy but hold</div></div></div>
+              <div class="li" data-pick="q2"><span class="radio"></span><div class="grow"><div class="nm">Want to pause immediately</div></div></div>
             </div>
           </div>
         </div>
@@ -449,11 +499,14 @@
           <div class="card indigo-tint sec reveal" style="--i:1">
             <div class="bullet"><span class="bi" style="background:#fff"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none"/><path d="M4 7l8 6 8-6"/></svg></span><div class="t-body" style="color:var(--indigo-ink)">Your relationship manager will confirm these details with you on a call before any trade is placed. A summary is on its way to your email.</div></div>
           </div>
-          <div class="sec reveal" style="--i:2">
+          <div class="card sec reveal" style="--i:2">
+            <div class="li" style="padding:2px 0"><span class="ic-tile" style="background:var(--bg-warm)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6A645B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div class="grow"><div class="nm">Meet before I subscribe</div><div class="meta">Have your RM walk you through the strategy first.</div></div><div class="toggle" data-toggle></div></div>
+          </div>
+          <div class="sec reveal" style="--i:3">
             <div class="check-row" style="border:0"><span class="check on" data-toggle><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="ct">I approve subscribing to Balanced Core on these terms.</span></div>
           </div>
         </div>
-        <div class="footer"><button class="btn btn-primary" data-go="pledge">Approve and subscribe</button></div>
+        <div class="footer"><button class="btn btn-primary" data-go="attention">Approve and subscribe</button></div>
       </section>
 
       <!-- Pledge collateral -->
@@ -461,7 +514,7 @@
         <div class="statusbar"><span class="clock">9:41</span><span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
         <div class="appbar"><button class="iconbtn ghost" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow"><div class="title">Pledge collateral</div></div><span class="t-cap">1 of 2</span></div>
         <div class="body has-cta">
-          <div class="card indigo-tint reveal" style="--i:0"><div class="t-body" style="color:var(--indigo-ink)"><span data-bind="strategyName">Balanced Core</span> needs <b class="num">&#8377;7,50,000</b> pledged plus equal cash. Your shares stay in your account.</div></div>
+          <div class="card indigo-tint reveal" style="--i:0"><div class="t-body" style="color:var(--indigo-ink)">Pledge once, at your account level, not per strategy. This runs through CDSL a single time and generates margin you can use across any strategy, until you sell or unpledge. Your shares stay in your name.</div></div>
           <div class="card sec reveal" style="--i:1" data-sumgroup="pledge" data-need="750000">
             <div class="hold" data-amt="631800"><span class="check on" data-toggle><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div class="grow"><div class="nm">Reliance Industries</div><div class="meta">220 qty &middot; &#8377;7,02,000</div><div class="rec">Recommended</div></div><div class="right"><div class="amt">&#8377;6,31,800</div><div class="sub">10% haircut</div></div></div>
             <div class="hold" data-amt="136400"><span class="check on" data-toggle><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div class="grow"><div class="nm">Infosys</div><div class="meta">100 qty &middot; &#8377;1,55,000</div><div class="rec">Recommended</div></div><div class="right"><div class="amt">&#8377;1,36,400</div><div class="sub">12% haircut</div></div></div>
@@ -469,7 +522,7 @@
           </div>
         </div>
         <div class="footer">
-          <div class="row-tween" style="margin-bottom:10px"><span class="t-label num" data-sum-out="pledge" data-sum-label="pledged">&#8377;7,68,200 pledged</span><span class="t-cap">need &#8377;7,50,000</span></div>
+          <div class="row-tween" style="margin-bottom:10px"><span class="t-label num" data-sum-out="pledge" data-sum-label="margin">&#8377;7,68,200 margin</span><span class="t-cap">Available for any strategy</span></div>
           <div class="prog" style="margin-bottom:14px"><i data-sum-bar="pledge" style="width:100%;transition:width .4s var(--ease-spring)"></i></div>
           <button class="btn btn-primary" data-go="cash">Proceed to cash check</button>
         </div>
@@ -553,7 +606,10 @@
         <div class="statusbar"><span class="clock">9:41</span><span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
         <div class="appbar"><div class="grow"><div class="eyebrow">Good morning</div><div class="title">Ashwin</div></div><div class="actions"><button class="iconbtn" data-go="alerts" style="position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="t-badge" data-open="true"><span class="t-badge-dot">2</span></span></button><div class="avatar" data-go="profile">A</div></div></div>
         <div class="body has-tabbar">
-          <div class="flip reveal js-autoflip" style="--i:0" data-toggle>
+          <a class="card-link card amber-tint reveal" style="--i:0;margin-bottom:14px" data-go="attention">
+            <div class="row-tween"><div class="row"><span class="ic-tile" style="background:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg></span><div><div class="t-section" style="font-size:15px;color:#B5760A">Attention needed</div><div class="note">Finish setting up to go live</div></div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5760A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+          </a>
+          <div class="flip reveal js-autoflip" style="--i:1" data-toggle>
             <div class="flip-inner">
               <div class="flip-face hero muted" style="min-height:196px">
                 <div class="label">Your portfolio, on its own</div>
@@ -907,6 +963,6 @@
 
   </div>
 </div>
-<script src="assets/app.js?v=6"></script>
+<script src="assets/app.js?v=7"></script>
 </body>
 </html>

@@ -12,7 +12,6 @@
   function screens() { return $$('.screen', stage); }
 
   // ---- demo state + binding ----
-  const CHECK = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
   const state = {
     strategyName: 'Balanced Core', strategyTier: 'Balanced', strategyTierClass: 'tier-b', strategyDD: '3.5%',
     strategyDesc: 'A non-directional options strategy on Nifty and Sensex that earns from time decay and low volatility.',
@@ -43,25 +42,6 @@
     });
   }
 
-  // ---- transfer status simulation ----
-  function transferSim(scr) {
-    if (scr._sim) return;
-    scr._sim = true;
-    const prog = $('.js-tprog', scr), pill = $('.js-tpill', scr), cont = $('.js-tcontinue', scr);
-    const steps = $$('.tl-step', scr);
-    setTimeout(() => { if (prog) prog.style.width = '84%'; }, 1300);
-    setTimeout(() => {
-      if (steps[2]) { steps[2].classList.remove('active'); steps[2].classList.add('done'); const n = steps[2].querySelector('.node'); if (n) n.innerHTML = CHECK; }
-      if (steps[3]) steps[3].classList.add('active');
-    }, 2400);
-    setTimeout(() => {
-      if (prog) prog.style.width = '100%';
-      if (steps[3]) { steps[3].classList.remove('active'); steps[3].classList.add('done'); const n = steps[3].querySelector('.node'); if (n) n.innerHTML = CHECK; }
-      if (pill) { pill.className = 'pill pill-green js-tpill'; pill.innerHTML = '<span class="dot dot-green"></span>Settled'; }
-      if (cont) { cont.classList.remove('is-off'); cont.disabled = false; cont.textContent = 'Continue'; }
-    }, 4200);
-  }
-
   function resetDemo() {
     // full, pristine reset to the splash for the next session (clears all transient UI state)
     window.location.replace(window.location.pathname + window.location.search);
@@ -88,7 +68,6 @@
       flip.classList.remove('on');
       setTimeout(() => flip.classList.add('on'), 800);
     }
-    if (scr.id === 'transfer-status') transferSim(scr);
     updateSums(scr);
   }
 
